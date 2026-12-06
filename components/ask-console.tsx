@@ -24,7 +24,12 @@ interface AskResponse {
   message?: string;
 }
 
-export function AskConsole() {
+interface AskPanelProps {
+  autoFocus?: boolean;
+  showIntro?: boolean;
+}
+
+export function AskPanel({ autoFocus = false, showIntro = true }: AskPanelProps) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [question, setQuestion] = useState("");
@@ -68,13 +73,15 @@ export function AskConsole() {
   }
 
   return (
-    <Section id="ask" eyebrow="Ask my database" title="Don't skim a résumé. Query it.">
-      <p className="max-w-2xl leading-relaxed text-muted">
-        Everything on this page also lives in a real Postgres running inside your browser. Ask in plain English: a model
-        writes one SELECT, and you see exactly what ran and where each number comes from. Nothing here is generated prose.
-      </p>
+    <div>
+      {showIntro && (
+        <p className="max-w-2xl leading-relaxed text-muted">
+          Everything on this page also lives in a real Postgres running inside your browser. Ask in plain English: a model
+          writes one SELECT, and you see exactly what ran and where each number comes from. Nothing here is generated prose.
+        </p>
+      )}
 
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Suggested questions">
+      <ul className={`${showIntro ? "mt-6" : ""} flex flex-wrap gap-2`} aria-label="Suggested questions">
         {CANNED_QUESTIONS.map((item) => (
           <li key={item.label}>
             <button
@@ -104,6 +111,7 @@ export function AskConsole() {
           maxLength={MAX_QUESTION_LENGTH}
           placeholder="e.g. Which projects used PostGIS?"
           autoComplete="off"
+          autoFocus={autoFocus}
           className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 py-3 font-mono text-sm outline-none placeholder:text-muted focus:border-accent"
         />
         <button
@@ -124,6 +132,14 @@ export function AskConsole() {
         )}
         {answer && status.kind !== "loading" && <AnswerCard answer={answer} />}
       </div>
+    </div>
+  );
+}
+
+export function AskConsole() {
+  return (
+    <Section id="ask" eyebrow="Ask my database" title="Don't skim a résumé. Query it.">
+      <AskPanel />
     </Section>
   );
 }

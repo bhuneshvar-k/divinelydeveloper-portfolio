@@ -4,6 +4,7 @@ import { Experience } from "@/components/experience";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
+import { ResponsiveShell } from "@/components/os/responsive-shell";
 import { Skills } from "@/components/skills";
 import { profile, SITE_URL } from "@/lib/data";
 
@@ -19,23 +20,24 @@ const personJsonLd = {
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main className="mx-auto max-w-5xl px-5">
-        <Hero />
-        <AskConsole />
-        <Projects />
-        <Experience />
-        <Skills />
-        <Contact />
-      </main>
-      <footer className="mx-auto max-w-5xl border-t border-line px-5 py-8 font-mono text-xs text-muted">
-        © {new Date().getFullYear()} {profile.name}. Built with Next.js.
-      </footer>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
-    </>
+    <ResponsiveShell
+      stacked={
+        <>
+          <Header />
+          <main className="mx-auto max-w-5xl px-5">
+            <Hero />
+            <AskConsole />
+            <Projects />
+            <Experience />
+            <Skills />
+            <Contact />
+          </main>
+          <footer className="mx-auto max-w-5xl border-t border-line px-5 py-8 font-mono text-xs text-muted">
+            © {new Date().getFullYear()} {profile.name}. Built with Next.js.
+          </footer>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        </>
+      }
+    />
   );
 }
