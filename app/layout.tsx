@@ -1,42 +1,68 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { SITE_URL, profile } from "@/lib/data";
+import type { Metadata } from "next";
 import "./globals.css";
-
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
-
-const TITLE = `${profile.name} · Full-stack engineer`;
-const DESCRIPTION =
-  "Full-stack engineer working in TypeScript, Ruby on Rails and PostgreSQL. Sr. SDE 1 at GoComet; founder of Prvaha; author of the Tributary CLI and Cardwise.";
+import { Providers } from "./providers";
+import Navbar from "@/components/sections/navbar";
+import { auth } from "@/auth";
+import ChatbotPopup from "@/components/sections/chatbot-popup";
+import Script from "next/script";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESCRIPTION,
+  title: "Bhuneshvar - Divinely Developer",
+  description:
+    "Divinely Developer (Bhuneshvar) is a full-stack developer. He is a software engineer, web developer, and designer, proficient in JavaScript, TypeScript, React, Node.js, Next.js, and MongoDB.",
+  category: "Software Development",
   keywords: [
-    "Bhuneshvar",
-    "full-stack engineer",
-    "PostgreSQL",
-    "TypeScript",
-    "Ruby on Rails",
-    "Next.js",
-    "NestJS",
-    "multi-tenant SaaS",
+    "software",
+    "development",
+    "full-stack",
+    "web",
+    "design",
+    "developer",
+    "ankit kalirawana",
+    "devocode",
+    "divinely developer",
+    "bhuneshvar",
+    "kalirawana",
+    "nextjs",
+    "react",
+    "nodejs",
+    "mongodb",
+    "typescript",
+    "javascript",
   ],
-  alternates: { canonical: "/" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, type: "website" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  metadataBase: new URL("https://divinely.dev"),
+  openGraph: {
+    title: "Divinely Developer",
+    description: "Full-stack development by Bhuneshvar.",
+    images: "/opengraph-image.png",
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: "/twitter-image.png",
+  },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0a0b0d",
-};
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const session = await auth();
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className="dark">
+      <body className="font-pp-neue-machina bg-background text-foreground">
+        <Providers>
+          <Navbar session={session} />
+          <ChatbotPopup />
+          <main className="mt-24">{children}</main>
+        </Providers>
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id={process.env.UMAMI_WEBSITE_ID as string}
+          strategy="lazyOnload"
+        />
+      </body>
     </html>
   );
 }
