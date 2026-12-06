@@ -35,7 +35,7 @@ export default function Home() {
           <footer className="mx-auto max-w-5xl border-t border-line px-5 py-8 font-mono text-xs text-muted">
             © {new Date().getFullYear()} {profile.name}. Built with Next.js.
           </footer>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
         </>
       }
     />
