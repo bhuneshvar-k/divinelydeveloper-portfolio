@@ -30,7 +30,8 @@ export async function ask(question: string, deps: AskDeps): Promise<AskResult> {
   let answer: ModelAnswer;
   try {
     answer = await deps.generate(trimmed);
-  } catch {
+  } catch (error) {
+    console.error("[ask] model call failed:", error instanceof Error ? error.message : "unknown error");
     return fail("unavailable", "The AI is unavailable right now. The suggested questions still work.");
   }
 

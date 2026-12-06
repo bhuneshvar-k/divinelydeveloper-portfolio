@@ -6,7 +6,7 @@ import { buildSystemPrompt } from "./prompt";
 
 const DEFAULT_MODEL = "tencent/hy3";
 const REQUEST_TIMEOUT_MS = 20_000;
-const MAX_OUTPUT_TOKENS = 600;
+const MAX_OUTPUT_TOKENS = 800;
 
 const answerSchema = z.object({
   sql: z.string().nullable().describe("One SELECT statement, or null when refusing"),
@@ -24,7 +24,7 @@ export async function generateAnswer(question: string): Promise<ModelAnswer> {
 
   const openrouter = createOpenRouter({ apiKey });
   const model = openrouter(process.env.OPENROUTER_MODEL ?? DEFAULT_MODEL, {
-    reasoning: { effort: "low", exclude: true },
+    reasoning: { effort: "none" },
   });
 
   const { output } = await generateText({
