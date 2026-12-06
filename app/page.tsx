@@ -1,38 +1,43 @@
-import React from "react";
-import BackgroundGradient from "@/components/components/BackgroundGradient";
-import Banner from "@/components/sections/banner";
-import Commitment from "@/components/sections/commit";
-import Contact from "@/components/sections/contact";
-import Footer from "@/components/sections/footer";
-import HowIWork from "@/components/sections/how-i-work";
-import Showreel from "@/components/sections/showreel";
-import WhatIDo from "@/components/sections/what-i-do";
-import ProjectProvider from "@/components/sections/projects";
-import Skills from "@/components/sections/skills";
-import EducationProvider from "@/components/sections/education";
+import { AskConsole } from "@/components/ask-console";
+import { Contact } from "@/components/contact";
+import { Experience } from "@/components/experience";
+import { Header } from "@/components/header";
+import { Hero } from "@/components/hero";
+import { Projects } from "@/components/projects";
+import { ResponsiveShell } from "@/components/os/responsive-shell";
+import { Skills } from "@/components/skills";
+import { profile, SITE_URL } from "@/lib/data";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: "Full-stack engineer",
+  url: SITE_URL,
+  worksFor: { "@type": "Organization", name: "GoComet" },
+  sameAs: profile.links.map((link) => link.href),
+};
 
 export default function Home() {
   return (
-    <>
-      {/* <SmoothScroll> */}
-      <div className="select-none">
-        <BackgroundGradient />
-        <div className="max-w-7xl overflow-hidden mx-auto p-4 md:p-8">
-          <Banner />
-          <Showreel />
-        </div>
-        <WhatIDo />
-        <Commitment />
-        <ProjectProvider />
-        <Skills />
-        <HowIWork />
-        <EducationProvider />
-        <Contact />
-        <div className="max-w-7xl mx-auto px-8">
-          <Footer />
-        </div>
-      </div>
-      {/* </SmoothScroll> */}
-    </>
+    <ResponsiveShell
+      stacked={
+        <>
+          <Header />
+          <main className="mx-auto max-w-5xl px-5">
+            <Hero />
+            <AskConsole />
+            <Projects />
+            <Experience />
+            <Skills />
+            <Contact />
+          </main>
+          <footer className="mx-auto max-w-5xl border-t border-line px-5 py-8 font-mono text-xs text-muted">
+            © {new Date().getFullYear()} {profile.name}. Built with Next.js.
+          </footer>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        </>
+      }
+    />
   );
 }
