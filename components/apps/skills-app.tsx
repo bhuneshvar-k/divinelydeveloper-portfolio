@@ -6,7 +6,6 @@ const evidenceByName = new Map(skillFacts.map((skill) => [skill.name, skill.evid
 export function SkillsApp() {
   return (
     <div className="space-y-5 p-5">
-      <p className="text-sm text-muted">Each skill shows where it was used. &ldquo;self-reported&rdquo; means no project here backs it yet.</p>
       {groups.map((group) => (
         <section key={group.label}>
           <h2 className="label">{group.label}</h2>

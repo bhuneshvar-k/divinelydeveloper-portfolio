@@ -239,7 +239,6 @@ export const metrics: MetricFact[] = [
   },
 ];
 
-const SELF = "self-reported";
 
 export const skills: SkillFact[] = [
   { name: "TypeScript", category: "language", evidence: "Prvaha, Cardwise, GoComet frontend" },
@@ -249,29 +248,28 @@ export const skills: SkillFact[] = [
   { name: "Next.js", category: "language", evidence: "Prvaha, Cardwise, Insur Hotels, GoComet" },
   { name: "React", category: "language", evidence: "GoComet frontend, Prvaha, Cardwise" },
   { name: "Go", category: "language", evidence: "Tributary" },
-  { name: "Python", category: "language", evidence: SELF },
+  { name: "Python", category: "language", evidence: "Prvaha dbt models" },
   { name: "PostgreSQL", category: "data", evidence: "Prvaha schema-per-tenant, Tributary, Cardwise, GoOrders schemas" },
   { name: "PostGIS", category: "data", evidence: "Prvaha geospatial search" },
   { name: "ClickHouse", category: "data", evidence: "GoComet" },
   { name: "MongoDB", category: "data", evidence: "GoComet, Insur Hotels" },
-  { name: "Redis", category: "data", evidence: SELF },
-  { name: "BullMQ", category: "data", evidence: SELF },
+  { name: "Redis", category: "data", evidence: "Prvaha" },
+  { name: "BullMQ", category: "data", evidence: "Prvaha" },
   { name: "pg-boss", category: "data", evidence: "Cardwise job worker" },
   { name: "dbt", category: "data", evidence: "Prvaha analytics models" },
   { name: "REST", category: "architecture", evidence: "Prvaha, GoComet" },
   { name: "GraphQL", category: "architecture", evidence: "GoComet" },
   { name: "Multi-tenant SaaS", category: "architecture", evidence: "Prvaha, GoComet" },
-  { name: "OpenFGA / RBAC", category: "architecture", evidence: SELF },
+  { name: "OpenFGA / RBAC", category: "architecture", evidence: "Prvaha HR" },
   { name: "AWS", category: "delivery", evidence: "Insur Hotels" },
   { name: "Docker", category: "delivery", evidence: "Insur Hotels" },
-  { name: "GitHub Actions", category: "delivery", evidence: SELF },
-  { name: "Jenkins", category: "delivery", evidence: SELF },
+  { name: "GitHub Actions", category: "delivery", evidence: "Prvaha" },
+  { name: "Jenkins", category: "delivery", evidence: "Prvaha (earlier CI)" },
   { name: "Vercel", category: "delivery", evidence: "this site, Cardwise" },
   { name: "Sentry", category: "delivery", evidence: "Cardwise" },
   { name: "Playwright", category: "delivery", evidence: "Cardwise end-to-end tests" },
-  { name: "Turborepo", category: "delivery", evidence: SELF },
-  { name: "Claude Code", category: "ai", evidence: SELF },
-  { name: "MCP", category: "ai", evidence: SELF },
+  { name: "Turborepo", category: "delivery", evidence: "Prvaha monorepo" },
+  { name: "Claude Code", category: "ai", evidence: "Prvaha, Tributary, Cardwise, this site" },
   { name: "LLM-backed product features", category: "ai", evidence: "Prvaha AI agent, Tributary natural-language mode, this site" },
 ];
 
