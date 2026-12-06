@@ -36,9 +36,9 @@ const CHAMPAGNE = "bg-[#c5b79e] text-[#191816]";
 const NOIR = "bg-[#25231f] text-[#c5b79e]";
 
 export const APPS: AppDefinition[] = [
-  { id: "home", title: "Home", icon: House, tile: CHAMPAGNE, width: 540, height: 520, offsetX: -390, offsetY: 0, Content: HomeApp },
+  { id: "home", title: "Home", icon: House, tile: CHAMPAGNE, width: 540, height: 520, offsetX: -330, offsetY: 0, Content: HomeApp },
   { id: "about", title: "About me", icon: UserRound, tile: IVORY, width: 720, height: 460, offsetX: 20, offsetY: 30, Content: AboutApp },
-  { id: "ask", title: "Ask my database", icon: Database, tile: NOIR, width: 660, height: 540, offsetX: 230, offsetY: 24, Content: AskContent },
+  { id: "ask", title: "Ask my database", icon: Database, tile: NOIR, width: 620, height: 540, offsetX: 200, offsetY: 24, Content: AskContent },
   { id: "projects", title: "Projects", icon: FolderOpen, tile: GREIGE, width: 680, height: 500, offsetX: 60, offsetY: 40, Content: ProjectsApp },
   { id: "experience", title: "Experience", icon: Briefcase, tile: IVORY, width: 600, height: 520, offsetX: -40, offsetY: 30, Content: ExperienceApp },
   { id: "skills", title: "Skills", icon: Wrench, tile: GREIGE, width: 560, height: 540, offsetX: 90, offsetY: 20, Content: SkillsApp },

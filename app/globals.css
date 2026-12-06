@@ -22,6 +22,26 @@
   --color-accent: #76654d;
 }
 
+.paper,
+.paper * {
+  scrollbar-width: none;
+}
+.paper *::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes bot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes bot-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-float, .bot-eye { animation: none !important; }
+}
+
 .label {
   font-size: 0.6875rem;
   font-weight: 500;

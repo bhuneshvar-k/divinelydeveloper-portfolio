@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useId, useRef, useState } from "react";
+import { FormEvent, useEffect, useId, useRef, useState } from "react";
+import { onAskRun, takePendingAsk } from "@/lib/ask/bridge";
 import { MAX_QUESTION_LENGTH } from "@/lib/ask/handler";
 import { runQuery, type QueryResult } from "@/lib/facts/client-db";
 import { CANNED_QUESTIONS } from "@/lib/facts/questions";
@@ -71,6 +72,19 @@ export function AskPanel({ autoFocus = false, showIntro = true }: AskPanelProps)
       setStatus({ kind: "error", message: "Could not reach the AI. The suggested questions still work." });
     }
   }
+
+  useEffect(() => {
+    const run = (label: string) => {
+      const item = CANNED_QUESTIONS.find((candidate) => candidate.label === label);
+      if (!item) return;
+      setQuestion(item.label);
+      void execute(item.label, item.sql, "hand-written");
+    };
+    const pending = takePendingAsk();
+    if (pending) run(pending);
+    return onAskRun(run);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div>
