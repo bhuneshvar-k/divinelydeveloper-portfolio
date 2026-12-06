@@ -14,25 +14,25 @@ export function Dock({ state, onSelect }: DockProps) {
       aria-label="Dock"
       className="absolute inset-x-0 bottom-3 z-[1000] flex justify-center px-3"
     >
-      <ul className="flex items-end gap-2 rounded-2xl border border-white/15 bg-white/10 px-2.5 py-2 backdrop-blur-2xl">
+      <ul className="flex items-end gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-2.5 py-2 backdrop-blur-2xl">
         {APPS.map(({ id, title, icon: Icon, tile }) => {
           const flags = state.windows[id];
           return (
-            <li key={id} className="group relative">
-              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#1b1e24] px-2 py-1 text-xs opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+            <li key={id} className={`group relative ${id === "apps" ? "ml-1.5 border-l border-white/10 pl-3.5" : ""}`}>
+              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#1b1a18] px-2 py-1 text-xs text-text opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                 {title}
               </span>
               <button
                 type="button"
                 onClick={() => onSelect(id)}
                 aria-label={flags.open ? `${title} (open)` : `Open ${title}`}
-                className={`flex size-12 origin-bottom items-center justify-center rounded-xl bg-gradient-to-b ${tile} text-white shadow-lg transition-transform duration-150 hover:-translate-y-2 hover:scale-125 focus-visible:-translate-y-2 focus-visible:scale-125 md:size-14`}
+                className={`flex size-12 origin-bottom items-center justify-center rounded-xl border border-black/20 ${tile} shadow-md transition-transform duration-150 hover:-translate-y-2 hover:scale-125 focus-visible:-translate-y-2 focus-visible:scale-125 md:size-14`}
               >
-                <Icon className="size-6 md:size-7" strokeWidth={1.75} />
+                <Icon className="size-6 md:size-7" strokeWidth={1.5} />
               </button>
               <span
                 aria-hidden
-                className={`absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-white/80 transition-opacity ${
+                className={`absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent transition-opacity ${
                   flags.open ? "opacity-100" : "opacity-0"
                 }`}
               />

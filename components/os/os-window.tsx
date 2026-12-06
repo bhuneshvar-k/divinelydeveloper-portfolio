@@ -55,8 +55,8 @@ export function OsWindow({ app, flags, active, zIndex, boundsRef, onFocus, onClo
           exit={{ opacity: 0, scale: 0.94 }}
           transition={{ type: "spring", stiffness: 380, damping: 32 }}
           style={{ ...placement, zIndex, position: "absolute", pointerEvents: flags.minimized ? "none" : "auto" }}
-          className={`flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#14161a]/90 backdrop-blur-xl ${
-            active ? "shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]" : "opacity-95 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.7)]"
+          className={`flex flex-col overflow-hidden paper rounded-xl border border-black/20 bg-bg text-text ${
+            active ? "shadow-[0_40px_90px_-24px_rgba(0,0,0,0.85)]" : "shadow-[0_14px_40px_-16px_rgba(0,0,0,0.6)]"
           }`}
         >
           <header
@@ -65,16 +65,16 @@ export function OsWindow({ app, flags, active, zIndex, boundsRef, onFocus, onClo
               controls.start(event);
             }}
             onDoubleClick={onToggleMaximize}
-            className={`group relative flex h-10 shrink-0 select-none items-center border-b border-white/10 px-3 ${
+            className={`group relative flex h-10 shrink-0 select-none items-center border-b border-line bg-surface px-3 ${
               flags.maximized ? "" : "cursor-grab active:cursor-grabbing"
             }`}
           >
             <div className="flex gap-2">
-              <TrafficLight label={`Close ${app.title}`} color="bg-[#ff5f57]" onClick={onClose} icon={<X className="size-2" strokeWidth={4} />} />
-              <TrafficLight label={`Minimize ${app.title}`} color="bg-[#febc2e]" onClick={onMinimize} icon={<Minus className="size-2" strokeWidth={4} />} />
+              <TrafficLight label={`Close ${app.title}`} color="bg-[#c9796d]" onClick={onClose} icon={<X className="size-2" strokeWidth={4} />} />
+              <TrafficLight label={`Minimize ${app.title}`} color="bg-[#c9a75f]" onClick={onMinimize} icon={<Minus className="size-2" strokeWidth={4} />} />
               <TrafficLight
                 label={flags.maximized ? `Restore ${app.title}` : `Maximize ${app.title}`}
-                color="bg-[#28c840]"
+                color="bg-[#8c9a80]"
                 onClick={onToggleMaximize}
                 icon={flags.maximized ? <Minimize2 className="size-2" strokeWidth={4} /> : <Maximize2 className="size-2" strokeWidth={4} />}
               />
@@ -105,7 +105,7 @@ function TrafficLight({ label, color, icon, onClick }: TrafficLightProps) {
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`flex size-3 items-center justify-center rounded-full text-black/60 ${color}`}
+      className={`flex size-3 items-center justify-center rounded-full text-black/55 ${color}`}
     >
       <span className="opacity-0 transition-opacity group-hover:opacity-100">{icon}</span>
     </button>

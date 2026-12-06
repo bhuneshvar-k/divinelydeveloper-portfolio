@@ -9,7 +9,7 @@ export function SkillsApp() {
       <p className="text-sm text-muted">Each skill shows where it was used. &ldquo;self-reported&rdquo; means no project here backs it yet.</p>
       {groups.map((group) => (
         <section key={group.label}>
-          <h2 className="font-mono text-xs uppercase tracking-wider text-muted">{group.label}</h2>
+          <h2 className="label">{group.label}</h2>
           <ul className="mt-2 divide-y divide-line/60 rounded-xl border border-line">
             {group.items.map((item) => {
               const evidence = evidenceByName.get(item) ?? "";

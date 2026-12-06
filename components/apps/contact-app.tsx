@@ -56,7 +56,7 @@ export function ContactApp() {
             </li>
           ))}
         </ul>
-        <button type="submit" className="rounded-full bg-accent px-4 py-2 font-medium text-bg transition-opacity hover:opacity-90">
+        <button type="submit" className="rounded-md bg-text px-4 py-2 font-medium text-bg transition-opacity hover:opacity-90">
           Send
         </button>
       </div>

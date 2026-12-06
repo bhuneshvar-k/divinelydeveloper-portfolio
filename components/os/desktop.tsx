@@ -35,10 +35,10 @@ export function Desktop() {
     <OsProvider value={api}>
       <div
         ref={boundsRef}
-        className="fixed inset-0 z-50 overflow-hidden bg-[#0b0d10] text-text"
+        className="fixed inset-0 z-50 overflow-hidden bg-bg text-text"
         style={{
           backgroundImage:
-            "radial-gradient(60% 50% at 20% 15%, rgba(126,224,176,0.16), transparent 70%), radial-gradient(50% 45% at 85% 80%, rgba(99,102,241,0.18), transparent 70%), radial-gradient(40% 40% at 70% 10%, rgba(14,165,233,0.10), transparent 70%)",
+            "radial-gradient(55% 60% at 18% 12%, rgba(197,183,158,0.13), transparent 70%), radial-gradient(70% 60% at 100% 100%, rgba(255,255,255,0.04), transparent 70%)",
         }}
       >
         <MenuBar activeId={activeId} onOpen={open} />
