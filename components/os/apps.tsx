@@ -37,7 +37,7 @@ const NOIR = "bg-[#25231f] text-[#c5b79e]";
 
 export const APPS: AppDefinition[] = [
   { id: "home", title: "Home", icon: House, tile: CHAMPAGNE, width: 540, height: 520, offsetX: -390, offsetY: 0, Content: HomeApp },
-  { id: "about", title: "About me", icon: UserRound, tile: IVORY, width: 640, height: 440, offsetX: 20, offsetY: 30, Content: AboutApp },
+  { id: "about", title: "About me", icon: UserRound, tile: IVORY, width: 720, height: 460, offsetX: 20, offsetY: 30, Content: AboutApp },
   { id: "ask", title: "Ask my database", icon: Database, tile: NOIR, width: 660, height: 540, offsetX: 230, offsetY: 24, Content: AskContent },
   { id: "projects", title: "Projects", icon: FolderOpen, tile: GREIGE, width: 680, height: 500, offsetX: 60, offsetY: 40, Content: ProjectsApp },
   { id: "experience", title: "Experience", icon: Briefcase, tile: IVORY, width: 600, height: 520, offsetX: -40, offsetY: 30, Content: ExperienceApp },
