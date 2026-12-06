@@ -16,13 +16,13 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "#0a0b0d",
-          color: "#e8eaee",
+          background: "#0c0c0b",
+          color: "#f3efe7",
         }}
       >
-        <div style={{ fontSize: 28, color: "#7ee0b0", letterSpacing: 4 }}>FULL-STACK ENGINEER</div>
+        <div style={{ fontSize: 28, color: "#c5b79e", letterSpacing: 4 }}>FULL-STACK ENGINEER</div>
         <div style={{ fontSize: 96, fontWeight: 700, marginTop: 24 }}>{profile.name}</div>
-        <div style={{ fontSize: 36, color: "#8b919c", marginTop: 24, maxWidth: 900 }}>
+        <div style={{ fontSize: 36, color: "#aaa398", marginTop: 24, maxWidth: 900 }}>
           Products end to end, from Postgres schema to production.
         </div>
       </div>

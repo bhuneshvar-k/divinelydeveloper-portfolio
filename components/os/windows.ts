@@ -1,4 +1,4 @@
-export type AppId = "home" | "ask" | "projects" | "experience" | "skills" | "contact";
+export type AppId = "home" | "ask" | "projects" | "experience" | "skills" | "contact" | "about" | "apps";
 
 export interface WindowFlags {
   open: boolean;
@@ -21,7 +21,7 @@ export type WindowAction =
 
 const CLOSED: WindowFlags = { open: false, minimized: false, maximized: false };
 
-export const APP_IDS: AppId[] = ["home", "ask", "projects", "experience", "skills", "contact"];
+export const APP_IDS: AppId[] = ["home", "about", "ask", "projects", "experience", "skills", "contact", "apps"];
 
 export const initialState: WindowState = {
   windows: Object.fromEntries(APP_IDS.map((id) => [id, CLOSED])) as Record<AppId, WindowFlags>,

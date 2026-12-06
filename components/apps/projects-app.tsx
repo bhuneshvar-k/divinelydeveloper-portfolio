@@ -17,7 +17,7 @@ export function ProjectsApp() {
               onClick={() => setSelected(index)}
               aria-current={index === selected}
               className={`w-full whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                index === selected ? "bg-accent/15 text-accent" : "text-muted hover:bg-white/5 hover:text-text"
+                index === selected ? "bg-accent/15 text-accent" : "text-muted hover:bg-text/5 hover:text-text"
               }`}
             >
               {item.title}
@@ -29,7 +29,7 @@ export function ProjectsApp() {
         <p className="font-mono text-xs text-muted">
           {project.kind} · {project.period}
         </p>
-        <h2 className="mt-2 text-xl font-semibold tracking-tight">{project.title}</h2>
+        <h2 className="mt-2 font-serif text-2xl tracking-tight">{project.title}</h2>
         <p className="mt-3 leading-relaxed text-muted">{project.description}</p>
         <ul className="mt-4 space-y-2 text-sm leading-relaxed">
           {project.highlights.map((point) => (

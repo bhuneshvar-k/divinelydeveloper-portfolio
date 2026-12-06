@@ -25,7 +25,7 @@ export function MenuBar({ activeId, onOpen }: MenuBarProps) {
   }, []);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-[1100] flex h-7 items-center justify-between border-b border-white/10 bg-black/30 px-4 text-[13px] backdrop-blur-xl">
+    <header className="absolute inset-x-0 top-0 z-[1100] flex h-7 items-center justify-between border-b border-white/[0.06] bg-black/40 px-4 text-[13px] text-text backdrop-blur-xl">
       <div className="flex items-center gap-5">
         <button type="button" onClick={() => onOpen("home")} className="font-mono font-semibold">
           {profile.name}

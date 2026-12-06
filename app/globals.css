@@ -3,12 +3,31 @@
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --color-bg: #0a0b0d;
-  --color-surface: #111317;
-  --color-line: #23262d;
-  --color-muted: #8b919c;
-  --color-text: #e8eaee;
-  --color-accent: #7ee0b0;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --color-bg: #0c0c0b;
+  --color-surface: #151513;
+  --color-line: #2b2925;
+  --color-muted: #aaa398;
+  --color-text: #f3efe7;
+  --color-accent: #c5b79e;
+}
+
+/* Light "paper" surface used inside windows: same token names, ivory values. */
+.paper {
+  --color-bg: #f6f3ec;
+  --color-surface: #efebe3;
+  --color-line: #d9d3c7;
+  --color-muted: #68635c;
+  --color-text: #191816;
+  --color-accent: #76654d;
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 html {
