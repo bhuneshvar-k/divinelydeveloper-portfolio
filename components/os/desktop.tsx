@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { APPS } from "./apps";
+import { Bot } from "./bot";
+import { DesktopIcons } from "./desktop-icons";
 import { Dock } from "./dock";
 import { MenuBar } from "./menu-bar";
 import { OsProvider } from "./os-context";
 import { OsWindow } from "./os-window";
+import { Widgets } from "./widgets";
 import { activeWindow, initialState, windowReducer, type AppId } from "./windows";
 
 const BASE_Z = 10;
@@ -41,8 +44,16 @@ export function Desktop() {
             "radial-gradient(55% 60% at 18% 12%, rgba(197,183,158,0.13), transparent 70%), radial-gradient(70% 60% at 100% 100%, rgba(255,255,255,0.04), transparent 70%)",
         }}
       >
-        <MenuBar activeId={activeId} onOpen={open} />
+        <MenuBar
+          activeId={activeId}
+          openIds={state.order}
+          onOpen={open}
+          onMinimizeAll={() => state.order.forEach((id) => dispatch({ type: "minimize", id }))}
+          onCloseAll={() => [...state.order].forEach((id) => dispatch({ type: "close", id }))}
+        />
         <main className="absolute inset-x-0 bottom-0 top-7" aria-label="Desktop">
+          <DesktopIcons onOpen={open} />
+          <Widgets onOpen={open} />
           {APPS.map((app) => (
             <OsWindow
               key={app.id}
@@ -58,6 +69,7 @@ export function Desktop() {
             />
           ))}
         </main>
+        <Bot onActivate={() => open("ask")} />
         <Dock state={state} onSelect={open} />
       </div>
     </OsProvider>
