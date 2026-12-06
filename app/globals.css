@@ -23,10 +23,12 @@
 }
 
 .paper,
-.paper * {
+.paper *,
+.no-scrollbar {
   scrollbar-width: none;
 }
-.paper *::-webkit-scrollbar {
+.paper *::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 

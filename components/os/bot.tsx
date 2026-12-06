@@ -4,7 +4,13 @@ import { useEffect, useRef, useState } from "react";
 
 const MAX_LOOK = 2.5;
 
-export function Bot({ onActivate }: { onActivate: () => void }) {
+interface BotProps {
+  onActivate: () => void;
+  /** Position and alignment classes for the bot wrapper. */
+  className?: string;
+}
+
+export function Bot({ onActivate, className = "absolute bottom-24 right-6 z-[900] flex flex-col items-end" }: BotProps) {
   const botRef = useRef<HTMLButtonElement>(null);
   const [look, setLook] = useState({ x: 0, y: 0 });
   const [greeting, setGreeting] = useState(false);
@@ -33,7 +39,7 @@ export function Bot({ onActivate }: { onActivate: () => void }) {
   }, []);
 
   return (
-    <div className="absolute bottom-24 right-6 z-[900] flex flex-col items-end">
+    <div className={className}>
       {greeting && (
         <p role="status" className="paper mb-1 mr-2 max-w-48 rounded-xl rounded-br-sm border border-black/10 bg-bg px-3 py-2 text-xs leading-snug text-text shadow-xl">
           Hi, I&apos;m the résumé bot. Ask me anything about this work.

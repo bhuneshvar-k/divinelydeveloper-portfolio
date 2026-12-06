@@ -8,7 +8,7 @@ export function ProjectsApp() {
   const project = projects[selected];
 
   return (
-    <div className="grid h-full md:grid-cols-[180px_1fr]">
+    <div className="grid h-full content-start md:grid-cols-[180px_1fr]">
       <ul className="flex gap-1 overflow-x-auto border-b border-line p-2 md:block md:space-y-1 md:border-b-0 md:border-r" aria-label="Projects">
         {projects.map((item, index) => (
           <li key={item.title}>

@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { Desktop } from "./desktop";
+import { MobileHome } from "./mobile-home";
 
 const DESKTOP_QUERY = "(min-width: 900px) and (min-height: 560px)";
 
@@ -14,24 +15,28 @@ const subscribe = (notify: () => void): (() => void) => {
 const getSnapshot = (): boolean => window.matchMedia(DESKTOP_QUERY).matches;
 const getServerSnapshot = (): boolean => false;
 
+const subscribeNever = (): (() => void) => () => {};
+const hydratedOnClient = (): boolean => true;
+
 /**
- * Small screens, and anyone without JavaScript, get the plain stacked page.
- * Large screens get the desktop on top of it once the page has hydrated.
+ * Anyone without JavaScript, and crawlers, get the plain stacked page.
+ * Once hydrated, large screens get the desktop and small screens a phone home screen.
  */
 export function ResponsiveShell({ stacked }: { stacked: ReactNode }) {
   const isDesktop = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const hydrated = useSyncExternalStore(subscribeNever, hydratedOnClient, getServerSnapshot);
 
   useEffect(() => {
-    document.body.style.overflow = isDesktop ? "hidden" : "";
+    document.body.style.overflow = hydrated ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isDesktop]);
+  }, [hydrated]);
 
   return (
     <>
-      <div hidden={isDesktop}>{stacked}</div>
-      {isDesktop && <Desktop />}
+      <div hidden={hydrated}>{stacked}</div>
+      {hydrated && (isDesktop ? <Desktop /> : <MobileHome />)}
     </>
   );
 }
